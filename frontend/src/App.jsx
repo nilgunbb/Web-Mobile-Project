@@ -1,4 +1,10 @@
 import { Routes, Route, Link } from 'react-router-dom'
+import { useUser } from './context/UserContext'
+import Navbar from './components/Navbar'
+import HomePage from './pages/HomePage'
+import DashboardPage from './pages/DashboardPage'
+import ProfilePage from './pages/ProfilePage'
+import PublicProfilePage from './pages/PublicProfilePage'
 import FoodDetailsPage from './pages/FoodDetailsPage'
 import MyListingsPage from './pages/MyListingsPage'
 import ListingFormPage from './pages/ListingFormPage'
@@ -8,14 +14,17 @@ import OrderDetailsPage from './pages/OrderDetailsPage'
 import FavouritesPage from './pages/FavouritesPage'
 
 export default function App() {
+  const { currentUser } = useUser()
   return (
     <>
-      <main>
+      <Navbar />
+      {/* Reset page state when switching accounts. */}
+      <main key={currentUser.id}>
         <Routes>
-          <Route path="/" element={<h1>FoodRescue</h1>} />
-          <Route path="/profile" element={<h1>Profile</h1>} />
-          <Route path="/users/:userId" element={<h1>Public profile</h1>} />
-          <Route path="/dashboard" element={<h1>Dashboard</h1>} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/users/:userId" element={<PublicProfilePage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/food/:listingId" element={<FoodDetailsPage />} />
           <Route path="/my-listings" element={<MyListingsPage />} />
           <Route path="/listings/new" element={<ListingFormPage />} />
