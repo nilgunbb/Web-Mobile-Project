@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { money, displayName } from '../utils/format'
+import AvailabilityBadge from './AvailabilityBadge'
 
 const icons = {
   Bakery: '🥖',
@@ -23,7 +24,7 @@ export default function FoodCard({ food, provider, category }) {
       </div>
       <div className="info">
         <small>
-          {category} · {food.requestable ? 'Available' : 'Unavailable'}
+          {category} <AvailabilityBadge listing={food} />
         </small>
         <h3>
           <Link to={'/food/' + food.id}>{food.title}</Link>

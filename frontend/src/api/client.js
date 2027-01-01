@@ -11,7 +11,13 @@ export async function request(path, userId, method = 'GET', body) {
     body: JSON.stringify(body),
   })
   const result = await response.json()
-  if (!response.ok) throw new Error(result.error.message)
+  if (!response.ok) {
+    // Keep the code and details so pages can show exact stock numbers.
+    const error = new Error(result.error.message)
+    error.code = result.error.code
+    error.details = result.error.details
+    throw error
+  }
   return result
 }
 
