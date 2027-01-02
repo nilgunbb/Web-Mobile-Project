@@ -89,7 +89,11 @@ function ReserveAction({ food, period }) {
   const { canReserve, label } = getAvailability(food, period)
 
   if (food.providerId === currentUser.id) {
-    return <p>This is your own listing, so you cannot reserve it.</p>
+    return (
+      <p>
+        This is your own listing. <Link to="/my-listings">Manage my listings</Link>
+      </p>
+    )
   }
   if (business) return <p>Switch to a customer account to reserve food.</p>
   if (!canReserve) return <p>You cannot reserve this food: {label.toLowerCase()}.</p>
