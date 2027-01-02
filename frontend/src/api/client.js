@@ -1,4 +1,10 @@
-const base = 'http://127.0.0.1:3001/api'
+const server = 'http://127.0.0.1:3001'
+const base = server + '/api'
+
+// The API gives image paths such as /images/food-rescue.svg, or full links.
+export function imageUrl(path) {
+  return path.startsWith('/') ? server + path : path
+}
 
 export async function request(path, userId, method = 'GET', body) {
   const headers = {}

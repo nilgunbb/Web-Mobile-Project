@@ -10,3 +10,17 @@ export function isBusiness(user) {
 export function displayName(user) {
   return user.attributes.businessName || user.name
 }
+
+// Shows a pickup window in Baku time, for example "3 Jan 2027, 12:00 – 15:00".
+export function formatWindow(period) {
+  const show = (iso, options) =>
+    new Date(iso).toLocaleString('en-GB', { timeZone: 'Asia/Baku', ...options })
+  const full = { dateStyle: 'medium', timeStyle: 'short' }
+  const sameDay =
+    show(period.startAt, { dateStyle: 'medium' }) === show(period.endAt, { dateStyle: 'medium' })
+  return (
+    show(period.startAt, full) +
+    ' – ' +
+    show(period.endAt, sameDay ? { timeStyle: 'short' } : full)
+  )
+}
